@@ -10,5 +10,7 @@ createRoot(document.getElementById('root')).render(
   <BrowserRouter><QrProvider><App /></QrProvider></BrowserRouter>
 );
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+    try { if (!localStorage.getItem('qr_offline')) { localStorage.setItem('qr_offline', '1'); window.dispatchEvent(new CustomEvent('qrtech:toast', { detail: 'Ready to use offline' })); } } catch (e) { /* storage blocked */ }
+  }).catch(() => {}));
 }

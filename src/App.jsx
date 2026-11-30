@@ -12,7 +12,13 @@ const TITLES = { '/': 'Generate', '/design': 'Designer', '/bulk': 'Bulk', '/scan
 export default function App() {
   const loc = useLocation();
   const [toast, setToast] = useState('');
+  const [off, setOff] = useState(typeof navigator !== 'undefined' && navigator.onLine === false);
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
+  useEffect(() => {
+    const u = () => setOff(false); const d = () => setOff(true);
+    window.addEventListener('online', u); window.addEventListener('offline', d);
+    return () => { window.removeEventListener('online', u); window.removeEventListener('offline', d); };
+  }, []);
   useEffect(() => {
     let t;
     const h = (e) => { setToast(e.detail); clearTimeout(t); t = setTimeout(() => setToast(''), 2200); };
@@ -24,6 +30,7 @@ export default function App() {
       <header className="top"><div className="wrap">
         <Link to="/" className="brand"><span className="mark"><QrCode size={19} /></span><b>QRTECH</b></Link>
         <span className="ptitle">{TITLES[loc.pathname] || 'QRTECH'}</span>
+        {off && <span className="offpill">Offline</span>}
       </div></header>
       <main className="wrap page" key={loc.pathname}>
         <Routes>
