@@ -3,6 +3,8 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { QrProvider } from './lib/QrContext.jsx';
 import './styles.css';
+import './mobile.css';
+import './lib/lock.js';
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter><QrProvider><App /></QrProvider></BrowserRouter>
